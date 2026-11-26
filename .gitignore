@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.DS_Store
+*.log
+.cache/
+models/
+.devdb/
+apps/web/public/samples/

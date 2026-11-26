@@ -1,0 +1,25 @@
+{
+  "name": "speech-to-text",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time multilingual speech-to-text with transcription history (CRUD)",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --workspace api run dev",
+    "dev:web": "npm --workspace web run dev",
+    "build": "npm --workspace web run build && npm --workspace api run build",
+    "start": "npm --workspace api run start",
+    "migrate": "npm --workspace api run migrate",
+    "typecheck": "npm --workspace api run typecheck && npm --workspace web run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

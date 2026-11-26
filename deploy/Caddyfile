@@ -1,0 +1,24 @@
+# Caddy reverse proxy for the Speech to Text app.
+# Caddy obtains and renews the Let's Encrypt certificate automatically, and
+# proxies WebSocket upgrades (/ws/stream) without extra configuration.
+#
+# 1. Point your domain's A record at the instance's Elastic IP.
+# 2. Replace speech.example.com below, copy to /etc/caddy/Caddyfile.
+# 3. sudo systemctl reload caddy
+#
+# HTTPS is not optional here: browsers only grant microphone access on a secure
+# origin (https:// or localhost). An http://EC2-IP URL will never get the mic.
+
+speech.example.com {
+	encode zstd gzip
+
+	# Long-lived WebSocket for audio streaming.
+	reverse_proxy 127.0.0.1:8787 {
+		flush_interval -1
+	}
+
+	log {
+		output file /var/log/caddy/speech-to-text.log
+		format console
+	}
+}

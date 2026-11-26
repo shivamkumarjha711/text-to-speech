@@ -1,0 +1,26 @@
+# MySQL only — the app itself runs on the host with `npm run dev` / `npm start`.
+#   docker compose up -d mysql
+# Then set DB_PORT=3306 and DB_PASSWORD=change-me in .env.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: vaani-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-change-me}
+      MYSQL_DATABASE: ${DB_NAME:-speech_to_text}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_PASSWORD:-change-me}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql-data:
